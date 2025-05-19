@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>binwise: teach your phone to sort waste</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>binwise</h1>
+    <button id="reset" class="ghost" title="Forget everything learned">Reset</button>
+  </header>
+  <p class="lead">Teach it what your rubbish looks like with a few photos, then let it tell you which bin each thing goes in. The model trains and runs entirely in your browser — nothing is uploaded.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-teach" aria-selected="true">Teach</button>
+    <button role="tab" id="tab-id" aria-selected="false">Identify</button>
+  </div>
+
+  <section class="stage card">
+    <div class="viewer">
+      <video id="cam" playsinline muted hidden></video>
+      <img id="shot" alt="" hidden>
+      <canvas id="work" hidden></canvas>
+      <div id="placeholder" class="placeholder">No photo yet</div>
+    </div>
+    <div class="controls">
+      <button id="camBtn" class="primary">Use camera</button>
+      <label class="upload">Upload photo<input id="file" type="file" accept="image/*" capture="environment"></label>
+      <button id="snap" class="primary" hidden>Capture</button>
+    </div>
+  </section>
+
+  <section id="teachPanel">
+    <p class="hint">Pick a category, then add 3+ photos of that kind of item. Do at least two categories.</p>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section id="idPanel" hidden>
+    <button id="identify" class="primary wide" disabled>Identify this</button>
+    <div id="result" class="result" hidden></div>
+    <p class="hint" id="idHint">Teach at least two categories first.</p>
+  </section>
+
+  <p class="status" id="status"></p>
+  <footer>In-browser ML (MobileNet + k-NN). Disposal advice for Kazakhstan. <a href="https://github.com/zetatg/binwise">Source</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
